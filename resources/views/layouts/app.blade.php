@@ -97,7 +97,14 @@
 <main class="py-4">
     @yield('content')
 </main>
-
+<main class="py-4">
+    @yield('content')
+</main>
+<footer class="text-center text-muted small py-3 mt-4 border-top bg-white no-print">
+    <div class="container">
+        <strong>SmartMart POS</strong> &mdash; Sistem Kasir Minimarket | UAS Pemrograman Web 2
+    </div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 @stack('scripts')
 </body>
