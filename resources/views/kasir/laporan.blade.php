@@ -4,16 +4,32 @@
 
 @section('content')
 <div class="container px-4">
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h4 class="fw-bold mb-0">Laporan Penjualan Harian</h4>
             <small class="text-muted">Rekapitulasi seluruh transaksi kasir pada sesi aktif</small>
         </div>
-        <a href="{{ route('kasir.index') }}" class="btn btn-primary">
-            <i class="bi bi-plus-circle me-1"></i> Buka Terminal Kasir
-        </a>
+        <div class="d-flex gap-2">
+            @if(count($riwayat) > 0)
+            <form action="{{ route('laporan.reset') }}" method="POST" onsubmit="return confirm('Kosongkan semua riwayat transaksi?')">
+                @csrf
+                <button type="submit" class="btn btn-outline-danger">
+                    <i class="bi bi-trash3 me-1"></i> Reset Laporan
+                </button>
+            </form>
+            @endif
+            <a href="{{ route('kasir.index') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i> Buka Terminal Kasir
+            </a>
+        </div>
     </div>
-
     <!-- Kartu Statistik KPI -->
     <div class="row g-3 mb-4">
         <div class="col-md-4">
