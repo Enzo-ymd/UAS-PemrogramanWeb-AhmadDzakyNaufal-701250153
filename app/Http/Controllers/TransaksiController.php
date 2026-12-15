@@ -77,6 +77,8 @@ class TransaksiController extends Controller
         $transaksi = [
             'no_struk' => 'INV-' . date('Ymd') . '-' . rand(100, 999),
             'waktu' => date('d M Y, H:i'),
+            'kasir' => 'Kasir 01 (Admin)',
+            'metode_bayar' => 'TUNAI',
             'pembeli' => $namaPembeli,
             'member' => strtoupper($kategoriMember),
             'persen_diskon' => $persenDiskon,

@@ -13,7 +13,7 @@
 
         <div class="dashed-line"></div>
 
-        <!-- Metadata Struk -->
+       <!-- Metadata Struk -->
         <div class="small font-mono">
             <div class="d-flex justify-content-between">
                 <span>No. Faktur</span>
@@ -24,12 +24,14 @@
                 <span>{{ $transaksi['waktu'] }}</span>
             </div>
             <div class="d-flex justify-content-between">
+                <span>Kasir</span>
+                <span>{{ $transaksi['kasir'] ?? 'Kasir 01' }}</span>
+            </div>
+            <div class="d-flex justify-content-between">
                 <span>Pelanggan</span>
                 <span>{{ $transaksi['pembeli'] }} ({{ $transaksi['member'] }})</span>
             </div>
         </div>
-
-        <div class="dashed-line"></div>
 
         <!-- Daftar Barang -->
         <div class="small">
